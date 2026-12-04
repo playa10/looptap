@@ -98,7 +98,7 @@ figure img { display: block; width: 100%; height: auto; }
 .steps li span { color: var(--muted); font-size: 16px; }
 .uses { color: var(--muted); margin: 24px 0 0; }
 
-.private { margin: 48px 0 0; }
+.private { margin: 8px 0 0; } /* the section above already has 48px of padding */
 .private h2 { margin-bottom: 8px; }
 
 @media (max-width: 720px) {
