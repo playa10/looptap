@@ -1,0 +1,46 @@
+/* Looptap pages: Twilight colors, light and dark. */
+:root {
+  --canvas: #F6F4FB;
+  --surface: #FFFFFF;
+  --ink: #0E0B1D;
+  --muted: #3A3A52;
+  --accent: #5A3B8C;
+  --line: #C9C2E3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #0E0B1D;
+    --surface: #2A1E4D;
+    --ink: #E4E0F2;
+    --muted: #C9C2E3;
+    --accent: #B9A9F0;
+    --line: #3A2A63;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+main { max-width: 680px; margin: 0 auto; padding: 48px 20px 64px; }
+header { margin-bottom: 32px; }
+.app { font-size: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin: 0 0 4px; }
+h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; }
+h2 { font-size: 20px; margin: 36px 0 8px; }
+h3 { font-size: 17px; margin: 24px 0 4px; }
+p, li { color: var(--ink); }
+.meta { color: var(--muted); font-size: 15px; margin: 0; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+.card p:first-child { margin-top: 0; }
+.card p:last-child { margin-bottom: 0; }
+a { color: var(--accent); }
+ul { padding-left: 1.2em; }
+footer { margin-top: 48px; color: var(--muted); font-size: 15px; }
