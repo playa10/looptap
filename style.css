@@ -50,6 +50,8 @@ footer { margin-top: 48px; color: var(--muted); font-size: 15px; }
   max-width: 1040px; margin: 0 auto; padding: 20px 20px 0;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
+/* On text pages, line the bar up with the 680px text column. */
+body:not(.home) .topnav { max-width: 680px; }
 .topnav .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; }
 .topnav .brand img { border-radius: 7px; }
 .topnav .links { display: inline-flex; gap: 20px; font-size: 15px; }
