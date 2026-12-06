@@ -135,3 +135,16 @@ figure img { display: block; width: 100%; height: auto; }
   .steps li:hover { transform: translateY(-2px); }
   .feature figure:hover img { transform: translateY(-4px); }
 }
+
+/* Support and Privacy: the same motion, a little lighter for reading. */
+@media (prefers-reduced-motion: no-preference) {
+  main:not(.wide) > header > * { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  main:not(.wide) > header > :nth-child(2) { animation-delay: 0.08s; }
+  main:not(.wide) > header > :nth-child(3) { animation-delay: 0.16s; }
+
+  .js main:not(.wide) > :not(header) {
+    opacity: 0; transform: translateY(10px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js main:not(.wide) > .in { opacity: 1; transform: none; }
+}

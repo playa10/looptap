@@ -7,8 +7,9 @@
   <meta name="description" content="Set a timer, set a rest, and let it loop. Looptap counts you through every round with clear beeps and taps, on your iPhone, Lock Screen and Apple Watch.">
   <link rel="icon" href="img/icon.png">
   <link rel="apple-touch-icon" href="img/icon.png">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script>document.documentElement.classList.add("js")</script>
+  <script src="motion.js?v=3" defer></script>
 </head>
 <body class="home">
 <nav class="topnav">
@@ -99,16 +100,5 @@
     <p>Looptap 1.0 · © 2026 Terry Welliver. Apple Watch and iPhone are trademarks of Apple Inc.</p>
   </footer>
 </main>
-<script>
-  // Fade sections in as they scroll into view, once each.
-  (function () {
-    var els = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.15 });
-    els.forEach(function (e) { io.observe(e); });
-  })();
-</script>
 </body>
 </html>
