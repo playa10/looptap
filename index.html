@@ -7,7 +7,8 @@
   <meta name="description" content="Set a timer, set a rest, and let it loop. Looptap counts you through every round with clear beeps and taps, on your iPhone, Lock Screen and Apple Watch.">
   <link rel="icon" href="img/icon.png">
   <link rel="apple-touch-icon" href="img/icon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="home">
 <nav class="topnav">
@@ -28,7 +29,7 @@
     </figure>
   </section>
 
-  <section class="steps" aria-labelledby="how">
+  <section class="steps reveal" aria-labelledby="how">
     <h2 id="how">How it works</h2>
     <ol>
       <li><strong>Timer</strong><span>How long each round lasts. A stretch hold, a plank, a sprint.</span></li>
@@ -38,7 +39,7 @@
     <p class="uses">Made for stretching holds, HIIT and Tabata, planks, physical therapy exercises, breathing practice, or anything else you do in repeats.</p>
   </section>
 
-  <section class="feature flip">
+  <section class="feature flip reveal">
     <figure class="phone"><img src="img/7-presets.jpg" alt="Looptap's Presets settings, with switches for Stretch hold, Long stretch, Tabata, HIIT 40/20, Plank sets, Box breathing, Morning mobility and Boxing rounds." width="600" height="1304"></figure>
     <div>
       <h2>Presets, or your own</h2>
@@ -47,7 +48,7 @@
     </div>
   </section>
 
-  <section class="feature">
+  <section class="feature reveal">
     <figure class="phone"><img src="img/3-lock-screen.jpg" alt="The Lock Screen showing a Looptap Live Activity with the phase, round, time left, and Pause and Stop buttons." width="600" height="1304"></figure>
     <div>
       <h2>On your Lock Screen</h2>
@@ -55,7 +56,7 @@
     </div>
   </section>
 
-  <section class="feature flip">
+  <section class="feature flip reveal">
     <figure class="phone"><img src="img/4-sounds.jpg" alt="Looptap's Sounds settings, listing Classic, Chime, Wood block, Digital, Soft, Ring bell and Bubble." width="600" height="1304"></figure>
     <div>
       <h2>Cues you can follow without looking</h2>
@@ -64,7 +65,7 @@
     </div>
   </section>
 
-  <section class="feature">
+  <section class="feature reveal">
     <figure class="watch"><img src="img/watch-run.jpg" alt="Looptap on Apple Watch: the Go phase with 15 seconds left in round 1 of 8." width="416" height="496"></figure>
     <div>
       <h2>On your wrist</h2>
@@ -72,7 +73,7 @@
     </div>
   </section>
 
-  <section class="feature flip">
+  <section class="feature flip reveal">
     <figure class="phone"><img src="img/5-themes.jpg" alt="Looptap's theme picker with Twilight, Ocean, Mono, Ember, Sunset, Night Owl and Forest, plus a custom theme." width="600" height="1304"></figure>
     <div>
       <h2>Make it yours</h2>
@@ -80,7 +81,7 @@
     </div>
   </section>
 
-  <section class="feature">
+  <section class="feature reveal">
     <figure class="phone"><img src="img/6-large-text.jpg" alt="Looptap's home screen at the largest accessibility text size, with controls stacked so nothing is cut off." width="600" height="1304"></figure>
     <div>
       <h2>Built for everyone</h2>
@@ -88,7 +89,7 @@
     </div>
   </section>
 
-  <section class="card private">
+  <section class="card private reveal">
     <h2>Private by design</h2>
     <p>No account, no ads, no tracking. Looptap collects no data at all, and your timers stay on your devices. <a href="privacy.html">Read the privacy policy</a>.</p>
   </section>
@@ -98,5 +99,16 @@
     <p>Looptap 1.0 · © 2026 Terry Welliver. Apple Watch and iPhone are trademarks of Apple Inc.</p>
   </footer>
 </main>
+<script>
+  // Fade sections in as they scroll into view, once each.
+  (function () {
+    var els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.15 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
 </body>
 </html>

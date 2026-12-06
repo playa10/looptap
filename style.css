@@ -107,3 +107,31 @@ figure img { display: block; width: 100%; height: auto; }
   .hero-shot, .feature .phone { width: min(280px, 80%); justify-self: center; }
   .hero { padding-bottom: 32px; }
 }
+
+/* Motion: soft and slow, and off with Reduce Motion. */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: pieces settle in one after another on load. */
+  .hero-text > *, .hero-shot { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .hero-text > :nth-child(2) { animation-delay: 0.08s; }
+  .hero-text > :nth-child(3) { animation-delay: 0.16s; }
+  .hero-text > :nth-child(4) { animation-delay: 0.24s; }
+  .hero-shot { animation-delay: 0.2s; }
+  .hero-shot img { animation: float 7s ease-in-out 1.2s infinite; }
+
+  /* Sections fade up as they scroll in. Only with JavaScript, so nothing stays hidden without it. */
+  .js .reveal > *, .js .steps li {
+    opacity: 0; transform: translateY(18px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js .reveal > :nth-child(2), .js .steps li:nth-child(2) { transition-delay: 0.1s; }
+  .js .reveal > :nth-child(3), .js .steps li:nth-child(3) { transition-delay: 0.2s; }
+  .js .reveal.in > *, .js .reveal.in .steps li, .js .steps.in li { opacity: 1; transform: none; }
+
+  /* A small lift on hover for the step cards and screenshots. */
+  .steps li, figure img { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .steps li:hover { transform: translateY(-2px); }
+  .feature figure:hover img { transform: translateY(-4px); }
+}
